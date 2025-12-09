@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/PORTAL/assets/TCSD LOGO.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/PORTAL/styles/style.css">
+    <title>TCSD-R&I - Settings Page</title>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="ri-menu-line"></i>
+    </button>
+
+    <!-- Sidebar Menu Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <span class="portal-name"><i class="ri-microscope-line"></i>TCSD-R&I</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="/PORTAL/index.html"><i class="ri-home-5-line"></i>Home</a></li>
+            <li><a href="/PORTAL/html/announcement.html"><i class="ri-calendar-event-line"></i>Announcements</a></li>
+            <li><a href="/PORTAL/html/Dev&Props.html"><i class="ri-code-line"></i>Proponents & Developers</a></li>
+            <li><a href="/PORTAL/html/about.html"><i class="ri-information-line"></i>About Us</a></li>
+            <li><a href="/PORTAL/html/admin.html"><i class="ri-shield-line"></i>Admin</a></li>
+            <li><a href="/PORTAL/html/login-signup.html"><i class="ri-user-add-line"></i>Signup</a></li>
+        </ul>
+
+        <div class="sidebar-search">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="ri-search-line"></i></button>
+            </div>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-profile">
+            <!-- Logged In View -->
+            <div class="profile-container" id="profileContainer" onclick="toggleProfileDropdown()">
+                <div class="profile-avatar">I</div>
+                <div class="profile-info">
+                    <div class="profile-name">Ismael</div>
+                </div>
+                <i class="ri-arrow-down-s-line profile-toggle"></i>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="/PORTAL/html/profile.html" class="dropdown-item">
+                    <i class="ri-user-line"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="/PORTAL/html/settings.html" class="dropdown-item">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-question-line"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-logout-box-line"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <!-- Login Button (initially hidden) -->
+            <button class="login-btn" id="loginBtn" style="display: none;" onclick="login()">
+                <i class="ri-login-box-line"></i>
+                <span>Login</span>
+            </button>
+        </div>
+    </nav>
+    <!-- End of Navbar Section -->
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div class="header-content">
+                <div class="header-icon">
+                    <i class="ri-settings-3-line"></i>
+                </div>
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your account settings and preferences</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Content -->
+        <div class="settings-content">
+            <!-- Account Settings -->
+            <div class="settings-card">
+                <div class="card-header-section">
+                    <h2>Account Settings</h2>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-mail-line"></i>
+                            </div>
+                            <div>
+                                <h3>Email Address</h3>
+                                <p>ismale@tcsd.edu.ph</p>
+                            </div>
+                        </div>
+                        <button class="btn-secondary">Change</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-lock-password-line"></i>
+                            </div>
+                            <div>
+                                <h3>Password</h3>
+                                <p>Last changed 3 months ago</p>
+                            </div>
+                        </div>
+                        <button class="btn-secondary">Change Password</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-phone-line"></i>
+                            </div>
+                            <div>
+                                <h3>Phone Number</h3>
+                                <p>+63 912 345 6789</p>
+                            </div>
+                        </div>
+                        <button class="btn-secondary">Update</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notification Settings -->
+            <div class="settings-card">
+                <div class="card-header-section">
+                    <h2>Notification Preferences</h2>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-toggle-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-notification-line"></i>
+                            </div>
+                            <div>
+                                <h3>Email Notifications</h3>
+                                <p>Receive email updates about announcements and events</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleSetting(this, 'email')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-toggle-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-message-line"></i>
+                            </div>
+                            <div>
+                                <h3>SMS Notifications</h3>
+                                <p>Get text messages for important updates</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" onchange="toggleSetting(this, 'sms')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-toggle-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-calendar-event-line"></i>
+                            </div>
+                            <div>
+                                <h3>Event Reminders</h3>
+                                <p>Receive reminders before scheduled events</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleSetting(this, 'events')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-toggle-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-chat-3-line"></i>
+                            </div>
+                            <div>
+                                <h3>Research Updates</h3>
+                                <p>Get notified about research project updates</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleSetting(this, 'research')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy Settings -->
+            <div class="settings-card">
+                <div class="card-header-section">
+                    <h2>Privacy & Security</h2>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-toggle-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-eye-line"></i>
+                            </div>
+                            <div>
+                                <h3>Profile Visibility</h3>
+                                <p>Make your profile visible to other users</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleSetting(this, 'visibility')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-toggle-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-shield-check-line"></i>
+                            </div>
+                            <div>
+                                <h3>Two-Factor Authentication</h3>
+                                <p>Add an extra layer of security to your account</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" onchange="toggleSetting(this, '2fa')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-history-line"></i>
+                            </div>
+                            <div>
+                                <h3>Login History</h3>
+                                <p>View your recent login activity</p>
+                            </div>
+                        </div>
+                        <button class="btn-secondary">View History</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appearance Settings -->
+            <div class="settings-card">
+                <div class="card-header-section">
+                    <h2>Appearance</h2>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-contrast-2-line"></i>
+                            </div>
+                            <div>
+                                <h3>Theme</h3>
+                                <p>Choose your interface color scheme</p>
+                            </div>
+                        </div>
+                        <div class="custom-select" id="themeSelect">
+                            <select name="theme" style="display: none;">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="ri-text"></i>
+                            </div>
+                            <div>
+                                <h3>Text Size</h3>
+                                <p>Adjust the size of text in the interface</p>
+                            </div>
+                        </div>
+                        <div class="custom-select" id="textSizeSelect">
+                            <select name="textSize" style="display: none;">
+                                <option value="small">Small</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="large">Large</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-card danger-zone">
+                <div class="card-header-section">
+                    <h2>Danger Zone</h2>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon danger">
+                                <i class="ri-user-unfollow-line"></i>
+                            </div>
+                            <div>
+                                <h3>Deactivate Account</h3>
+                                <p>Temporarily disable your account</p>
+                            </div>
+                        </div>
+                        <button class="btn-danger-outline">Deactivate</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon danger">
+                                <i class="ri-delete-bin-line"></i>
+                            </div>
+                            <div>
+                                <h3>Delete Account</h3>
+                                <p>Permanently delete your account and all data</p>
+                            </div>
+                        </div>
+                        <button class="btn-danger">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="settings-actions">
+                <button class="btn-primary-large" onclick="saveSettings()">
+                    <i class="ri-save-line"></i>
+                    Save All Changes
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <div class="footer-logo">
+                    <h3>TCSD-R&I</h3>
+                </div>
+                <p>Stay connected with your school community. Manage events, schedules, and activities all in one place.</p>
+            </div>
+            
+            <div class="footer-section links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">DepEd Central Office</a></li>
+                    <li><a href="#">DepEd Regional Office III</a></li>
+                    <li><a href="#">Enhanced Basic Education Information System (EBEIS)</a></li>
+                    <li><a href="#">Learner Information System (LIS)</a></li>
+                    <li><a href="#">Program Management Information System (PMIS)</a></li>
+                    <li><a href="#">DepEd Partnership Database System (DPDS)</a></li>
+                    <li><a href="#">LRMDS</a></li>
+                    <li><a href="#">WASH in Schools System (WINS)</a></li>
+                    <li><a href="#">Professional Development Information System</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h4>Division Office</h4>
+                <p>Email Address: tarlac.city@deped.gov.ph</p>
+                <p>Landline: (045) 982-4514 and (045) 934 - 2511</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p> 2025 Tarlac City Schools Division - Research and Innovation. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- End of Footer Section -->
+
+    <script src="/PORTAL/js/mergedScript.js"></script>
+</body>
+</html>

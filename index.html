@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="assets/TCSD.svg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/PORTAL/styles/style.css">
+    <title>TCSD-R&I - Home Page</title>
+<body>
+
+<!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="ri-menu-line"></i>
+    </button>
+
+    <!-- Sidebar Menu Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <span class="portal-name"><i class="ri-microscope-line"></i>TCSD-R&I</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="/PORTAL/index.html" class="active"><i class="ri-home-5-line"></i>Home</a></li>
+            <li><a href="/PORTAL/html/announcement.html"><i class="ri-calendar-event-line"></i>Announcements</a></li>
+            <li><a href="/PORTAL/html/Dev&Props.html"><i class="ri-code-line"></i>Proponents & Developers</a></li>
+            <li><a href="/PORTAL/html/about.html"><i class="ri-information-line"></i>About Us</a></li>
+            <li><a href="/PORTAL/html/admin.html"><i class="ri-shield-line"></i>Admin</a></li>
+            <li><a href="/PORTAL/html/login-signup.html"><i class="ri-user-add-line"></i>Signup</a></li>
+        </ul>
+
+        <div class="sidebar-search">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="ri-search-line"></i></button>
+            </div>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-profile">
+            <!-- Logged In View -->
+            <div class="profile-container" id="profileContainer" onclick="toggleProfileDropdown()">
+                <div class="profile-avatar">I</div>
+                <div class="profile-info">
+                    <div class="profile-name">Ismael</div>
+                </div>
+                <i class="ri-arrow-down-s-line profile-toggle"></i>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="/PORTAL/html/profile.html" class="dropdown-item">
+                    <i class="ri-user-line"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="/PORTAL/html/settings.html" class="dropdown-item">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-question-line"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-logout-box-line"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <!-- Login Button (initially hidden) -->
+            <button class="login-btn" id="loginBtn" style="display: none;" onclick="login()">
+                <i class="ri-login-box-line"></i>
+                <span>Login</span>
+            </button>
+        </div>
+        <!-- End of User Profile Section -->
+    </nav>
+    <!-- End of Navbar Section -->
+
+    <!-- Banner/Header -->
+    <header class="banner">
+        <div class="banner-content">
+            <img src="/PORTAL/assets/TCSD.svg" class="logo">
+            <div class="text">
+                <h1>Tarlac City Schools Division</h1>
+                <h2>RESEARCH AND INNOVATION</h2>
+            </div>
+        </div>
+    </header>
+    <!-- End of Banner/Header Section -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>RESEARCH <span>INNOVATIONS</span></h1>
+        <p>Research and innovation empower our school community to explore new ideas, develop creative solutions, 
+            and advance knowledge that benefits society. Through collaboration and curiosity, we turn discoveries 
+            into meaningful impact and inspire future generations of thinkers and leaders.
+        </p>
+        <div class="buttons">
+            <div class="btn btn-primary-1"><a href="/PORTAL/html/announcement.html">View Announcements</a></div>
+        </div>
+        <div class="stats">
+            <div class="stat">
+              <div class="stat-icon" style="background-color: #dbeafe; color: #2563eb;">
+                <i class="ri-flask-fill"></i>
+              </div>
+              <h3>50+</h3>
+              <p>Research Projects</p>
+            </div>
+        
+            <div class="stat">
+              <div class="stat-icon" style="background-color: #dcfce7; color: #16a34a;">
+                <i class="ri-lightbulb-flash-fill"></i>
+              </div>
+              <h3>100+</h3>
+              <p>Innovative Ideas</p>
+            </div>
+        
+            <div class="stat">
+              <div class="stat-icon" style="background-color: #f3e8ff; color: #9333ea;">
+                <i class="ri-group-fill"></i>
+              </div>
+              <h3>300+</h3>
+              <p>Student Researchers</p>
+            </div>
+        </div>
+    </section>
+    <!-- End of Hero Section -->
+
+    <!-- Get Started Section -->
+    <section class="get-started">
+        <h2>Ready to get Started?</h2>
+        <p>Join our school community platform and stay updated</p>
+        <button class="explore-btn"><a href="/PORTAL/html/announcement.html">Explore</a></button>
+    </section>
+    <!-- End of Get Started Section -->
+
+    <!-- Research & Innovation Section -->
+    <section class="research-section">
+        <h1>Latest <span>Announcements</span></h1>
+        <div class="research-cards">
+            <div class="card">
+                <div class="card-header">
+                  <h3>DIVISION MEMO NO. 390, S. 2025</h3>
+                  <span class="status upcoming">Update</span>
+                </div>
+                <p class="card-date">Posted on <span>October 10, 2025</span></p>
+                <p class="card-desc">
+                    TRAINING OF TEACHERS (TOT) ON PHILHEALTH LEARNER'S MATERIAL (PLM) INTEGRATION IN MAPEH GRADE 8
+                </p>
+                <button class="btn-view">View Details</button>
+            </div>
+        
+            <div class="card">
+              <div class="card-header">
+                <h3>DIVISION MEMO NO. 386, S. 2025</h3>
+                <span class="status upcoming">Update</span>
+              </div>
+              <p class="card-date">Posted on <span>October 10, 2025</span></p>
+              <p class="card-desc">
+                ACCOMPLISHMENT OF THE SPORTSLINK OR THE SCHOOL SPORTS CLUB WEEKLY MONITORING FORM 
+              </p>
+              <button class="btn-view">View Details</button>
+            </div>
+        
+            <div class="card">
+              <div class="card-header">
+                <h3>DIVISION ADVISORY NO. 047, S. 2025</h3>
+                <span class="status upcoming">Update</span>
+              </div>
+              <p class="card-date">Posted on <span>October 10, 2025</span></p>
+              <p class="card-desc">
+                LEAP MILSA 25TH ANNIVERSARY AND NATIONWIDE CARAVAN TITLED "LIFE SKILLS FOR SUSTAINABLE FUTURES"
+              </p>
+              <button class="btn-view">View Details</button>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>ABSTRACT OF QUOTATION</h3>
+                    <span class="status upcoming">Update</span>
+                </div>
+                <p class="card-date">Posted on <span>October 10, 2025</span></p>
+                <p class="card-desc">
+                    PROCUREMENT OF MEALS IN THE CONDUCT OF RECLASSIFICATION PROCESS FOR TEACHING AND SCHOOL ADMINISTRATION POSITIONS
+                </p>
+                <button class="btn-view">View Details</button>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>DIVISION MEMO NO. 388, S. 2025</h3>
+                    <span class="status upcoming">Update</span>
+                </div>
+                <p class="card-date">Posted on <span>October 10, 2025</span></p>
+                <p class="card-desc">
+                    ONLINE ORIENTATION ON THE NATIONAL SEARCH FOR SUSTAINABLE AND ECO-FRIENDLY SCHOOLS 
+                </p>
+                <button class="btn-view">View Details</button>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>DIVISION MEMO NO. 387, S. 2025</h3>
+                    <span class="status upcoming">Update</span>
+                </div>
+                <p class="card-date">Posted on <span>October 10, 2025</span></p>
+                <p class="card-desc">
+                    COMMITTEE MEMBERS AND EVALUATORS FOR THE CONDUCT OF RECLASSIFICATION PROCESS FOR TEACHING AND SCHOOL ADMINISTRATION POSITIONS
+                </p>
+                <button class="btn-view">View Details</button>
+            </div> 
+        </div>
+
+        <div class="view-all">
+            <button>
+                <a href="/PORTAL/html/announcement.html">View All Announcements</a><i class="ri-arrow-right-line"></i>
+            </button>
+        </div>
+    </section>
+    <!-- End of Research & Innovation Section -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <div class="footer-logo">
+                    <h3>TCSD-R&I</h3>
+                </div>
+                <p>Stay connected with your school community. Manage events, schedules, and activities all in one place.</p>
+            </div>
+            <div class="footer-section links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">DepEd Central Office</a></li>
+                    <li><a href="#">DepEd Regional Office III</a></li>
+                    <li><a href="#">Enhanced Basic Education Information System (EBEIS)</a></li>
+                    <li><a href="#">Learner Information System (LIS)</a></li>
+                    <li><a href="#">Program Management Information System (PMIS)</a></li>
+                    <li><a href="#">DepEd Partnership Database System (DPDS)</a></li>
+                    <li><a href="#">LRMDS</a></li>
+                    <li><a href="#">WASH in Schools System (WINS)</a></li>
+                    <li><a href="#">Professional Development Information System</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h4>Division Office</h4>
+                <p>Email Address: tarlac.city@deped.gov.ph</p>
+                <p>Landline: (045) 982-4514 and (045) 934 - 2511</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Tarlac City Schools Division - Research and Innovation. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- End of Footer Section -->
+    
+    <script src="/PORTAL/js/mergedScript.js"></script>
+</body>
+</html>

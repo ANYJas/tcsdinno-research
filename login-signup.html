@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/PORTAL/assets/TCSD LOGO.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/PORTAL/styles/style.css">
+    <title>TCSD-R&I - Signup - Login Page</title>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="ri-menu-line"></i>
+    </button>
+
+    <!-- Sidebar Menu Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <span class="portal-name"><i class="ri-microscope-line"></i>TCSD-R&I</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="/PORTAL/index.html"><i class="ri-home-5-line"></i>Home</a></li>
+            <li><a href="/PORTAL/html/announcement.html"><i class="ri-calendar-event-line"></i>Announcements</a></li>
+            <li><a href="/PORTAL/html/Dev&Props.html"><i class="ri-code-line"></i>Proponents & Developers</a></li>
+            <li><a href="/PORTAL/html/about.html"><i class="ri-information-line"></i>About Us</a></li>
+            <li><a href="/PORTAL/html/admin.html"><i class="ri-shield-line"></i>Admin</a></li>
+            <li><a href="/PORTAL/html/login-signup.html"><i class="ri-user-add-line"></i>Signup</a></li>
+        </ul>
+
+        <div class="sidebar-search">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="ri-search-line"></i></button>
+            </div>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-profile">
+            <!-- Logged In View -->
+            <div class="profile-container" id="profileContainer" onclick="toggleProfileDropdown()">
+                <div class="profile-avatar">I</div>
+                <div class="profile-info">
+                    <div class="profile-name">Ismael</div>
+                </div>
+                <i class="ri-arrow-down-s-line profile-toggle"></i>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="/PORTAL/html/profile.html" class="dropdown-item">
+                    <i class="ri-user-line"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="/PORTAL/html/settings.html" class="dropdown-item">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-question-line"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item" onclick="logout(event)">
+                    <i class="ri-logout-box-line"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <!-- Login Button (initially hidden) -->
+            <button class="login-btn" id="loginBtn" style="display: none;" onclick="login()">
+                <i class="ri-login-box-line"></i>
+                <span>Login</span>
+            </button>
+        </div>
+    </nav>
+    <!-- End of Navbar Section -->
+
+    <!-- Banner/Header -->
+    <header class="banner">
+        <div class="banner-content">
+            <img src="/PORTAL/assets/TCSD.svg" class="logo">
+            <div class="text">
+                <h1>Tarlac City Schools Division</h1>
+                <h2>RESEARCH AND INNOVATION</h2>
+            </div>
+        </div>
+    </header>
+    <!-- End of Banner/Header Section -->
+
+    <!-- Auth Content -->
+    <div class="auth-page-wrapper">
+        <div class="auth-container">
+            <!-- Left Side - Branding -->
+            <div class="auth-left">
+                <i class="ri-login-box-line"></i>   
+                <h1>Tarlac City Schools Division</h1>
+                <h2>RESEARCH AND INNOVATION</h2>
+                <p>Stay connected with your school community. Access announcements, manage events, and collaborate on research initiatives.</p>
+            </div>
+            <!-- End of Left Side - Branding -->
+
+            <!-- Right Side - Auth Forms -->
+            <div class="auth-right">
+                <!-- Tab Buttons -->
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="form-section active" id="login-section">
+                    <h2 class="form-title">Welcome Back!</h2>
+                    <p class="form-subtitle">Select your account type to continue</p>
+
+                    <div class="error-message" id="login-error"></div>
+
+                    <!-- User Type Selection -->
+                    <div class="user-type-selector">
+                        <div class="user-type-card selected" onclick="selectUserType('student', 'login')">
+                            <i class="ri-user-line"></i>
+                            <h3>Student</h3>
+                            <p>Access portal</p>
+                        </div>
+                        <div class="user-type-card" onclick="selectUserType('admin', 'login')">
+                            <i class="ri-shield-user-line"></i>
+                            <h3>Admin</h3>
+                            <p>Manage content</p>
+                        </div>
+                    </div>
+
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <input type="hidden" id="login-user-type" value="student">
+
+                        <div class="auth-form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" placeholder="your.email@deped.gov.ph" required>
+                        </div>
+
+                        <div class="auth-form-group">
+                            <label for="login-password">Password</label>
+                            <div class="password-field">
+                                <input type="password" id="login-password" placeholder="Enter your password" required>
+                                <i class="ri-eye-line toggle-password" onclick="togglePassword('login-password', this)"></i>
+                            </div>
+                        </div>
+
+                        <div class="forgot-password">
+                            <a href="#" onclick="alert('Password reset functionality coming soon!'); return false;">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-auth-primary">
+                            <i class="ri-login-box-line"></i> Login
+                        </button>
+                    </form>
+
+                    <div class="switch-auth">
+                        Don't have an account? <a href="#" onclick="switchTab('signup'); return false;">Sign up here</a>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="form-section" id="signup-section">
+                    <h2 class="form-title">Create Account</h2>
+                    <p class="form-subtitle">Select your account type to get started</p>
+
+                    <div class="error-message" id="signup-error"></div>
+
+                    <!-- User Type Selection -->
+                    <div class="user-type-selector">
+                        <div class="user-type-card selected" onclick="selectUserType('student', 'signup')">
+                            <i class="ri-user-line"></i>
+                            <h3>Student</h3>
+                            <p>Create account</p>
+                        </div>
+                        <div class="user-type-card" onclick="selectUserType('admin', 'signup')">
+                            <i class="ri-shield-user-line"></i>
+                            <h3>Admin</h3>
+                            <p>Request access</p>
+                        </div>
+                    </div>
+
+                    <form id="signup-form" onsubmit="handleSignup(event)">
+                        <input type="hidden" id="signup-user-type" value="student">
+
+                        <div class="auth-form-row">
+                            <div class="auth-form-group">
+                                <label for="signup-firstname">First Name</label>
+                                <input type="text" id="signup-firstname" placeholder="Juan" required>
+                            </div>
+                            <div class="auth-form-group">
+                                <label for="signup-lastname">Last Name</label>
+                                <input type="text" id="signup-lastname" placeholder="Dela Cruz" required>
+                            </div>
+                        </div>
+
+                        <div class="auth-form-group">
+                            <label for="signup-email">Email Address</label>
+                            <input type="email" id="signup-email" placeholder="your.email@deped.gov.ph" required>
+                        </div>
+
+                        <!-- Student-specific fields -->
+                        <div id="student-fields">
+                            <div class="auth-form-group">
+                                <label for="signup-student-id">Student ID</label>
+                                <input type="text" id="signup-student-id" placeholder="2024-00000" required>
+                            </div>
+
+                            <div class="auth-form-group">
+                                <label for="signup-school">School</label>
+                                <div class="custom-dropdown">
+                                    <div class="dropdown-selected" id="school-selected" onclick="toggleDropdown('school-dropdown')">
+                                        Select your school
+                                    </div>
+                                    <div class="dropdown-options" id="school-dropdown">
+                                        <div class="dropdown-option" data-value="MNHS" onclick="selectSchool(this, 'MNHS', 'Maliwalo National High School')">
+                                            <i class="ri-school-line"></i>
+                                            <span>Maliwalo National High School</span>
+                                        </div>
+                                        <div class="dropdown-option" data-value="TNHS" onclick="selectSchool(this, 'TNHS', 'Tarlac National High School')">
+                                            <i class="ri-school-line"></i>
+                                            <span>Tarlac National High School</span>
+                                        </div>
+                                        <div class="dropdown-option" data-value="SMNHS" onclick="selectSchool(this, 'SMNHS', 'San Miguel National High School')">
+                                            <i class="ri-school-line"></i>
+                                            <span>San Miguel National High School</span>
+                                        </div>
+                                        <div class="dropdown-option" data-value="Other" onclick="selectSchool(this, 'Other', 'Other')">
+                                            <i class="ri-building-line"></i>
+                                            <span>Other</span>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="signup-school" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Admin-specific fields -->
+                        <div id="admin-fields" style="display: none;">
+                            <div class="auth-form-group">
+                                <label for="signup-employee-id">Employee ID</label>
+                                <input type="text" id="signup-employee-id" placeholder="EMP-00000">
+                            </div>
+
+                            <div class="auth-form-group">
+                                <label for="signup-position">Position</label>
+                                <input type="text" id="signup-position" placeholder="e.g., Teacher, Principal">
+                            </div>
+
+                            <div class="auth-form-group">
+                                <label for="signup-department">Department</label>
+                                <div class="custom-dropdown">
+                                    <div class="dropdown-selected" id="department-selected" onclick="toggleDropdown('department-dropdown')">
+                                        Select department
+                                    </div>
+                                    <div class="dropdown-options" id="department-dropdown">
+                                        <div class="dropdown-option" data-value="Research" onclick="selectDepartment(this, 'Research', 'Research & Innovation')">
+                                            <i class="ri-flask-line"></i>
+                                            <span>Research & Innovation</span>
+                                        </div>
+                                        <div class="dropdown-option" data-value="Admin" onclick="selectDepartment(this, 'Admin', 'Administration')">
+                                            <i class="ri-briefcase-3-line"></i>
+                                            <span>Administration</span>
+                                        </div>
+                                        <div class="dropdown-option" data-value="Academic" onclick="selectDepartment(this, 'Academic', 'Academic Affairs')">
+                                            <i class="ri-book-3-line"></i>
+                                            <span>Academic Affairs</span>
+                                        </div>
+                                        <div class="dropdown-option" data-value="Other" onclick="selectDepartment(this, 'Other', 'Other')">
+                                            <i class="ri-building-line"></i>
+                                            <span>Other</span>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="signup-department" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="auth-form-group">
+                            <label for="signup-password">Password</label>
+                            <div class="password-field">
+                                <input type="password" id="signup-password" placeholder="Minimum 8 characters" required minlength="8">
+                                <i class="ri-eye-line toggle-password" onclick="togglePassword('signup-password', this)"></i>
+                            </div>
+                        </div>
+
+                        <div class="auth-form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <div class="password-field">
+                                <input type="password" id="signup-confirm-password" placeholder="Re-enter password" required>
+                                <i class="ri-eye-line toggle-password" onclick="togglePassword('signup-confirm-password', this)"></i>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-auth-primary">
+                            <i class="ri-user-add-line"></i> <span id="signup-btn-text">Create Account</span>
+                        </button>
+                    </form>
+
+                    <div class="switch-auth">
+                        Already have an account? <a href="#" onclick="switchTab('login'); return false;">Login here</a>
+                    </div>
+                </div>
+            </div>
+            <!-- End of Right Side - Auth Forms -->
+        </div>
+    </div>
+    <!-- End of Auth Content -->
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <div class="footer-logo">
+                    <h3>TCSD-R&I</h3>
+                </div>
+                <p>Stay connected with your school community. Manage events, schedules, and activities all in one place.</p>
+            </div>
+            
+            <div class="footer-section links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">DepEd Central Office</a></li>
+                    <li><a href="#">DepEd Regional Office III</a></li>
+                    <li><a href="#">Enhanced Basic Education Information System (EBEIS)</a></li>
+                    <li><a href="#">Learner Information System (LIS)</a></li>
+                    <li><a href="#">Program Management Information System (PMIS)</a></li>
+                    <li><a href="#">DepEd Partnership Database System (DPDS)</a></li>
+                    <li><a href="#">LRMDS</a></li>
+                    <li><a href="#">WASH in Schools System (WINS)</a></li>
+                    <li><a href="#">Professional Development Information System</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h4>Division Office</h4>
+                <p>Email Address: tarlac.city@deped.gov.ph</p>
+                <p>Landline: (045) 982-4514 and (045) 934 - 2511</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p> 2025 Tarlac City Schools Division - Research and Innovation. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- End of Footer Section -->
+
+    <script src="/PORTAL/js/mergedScript.js"></script>
+    
+</body>
+</html>

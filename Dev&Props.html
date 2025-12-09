@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/PORTAL/assets/TCSD LOGO.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/PORTAL/styles/style.css">
+    <title>TCSD-R&I - Proponents & Developers Page</title>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="ri-menu-line"></i>
+    </button>
+
+    <!-- Sidebar Menu Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <span class="portal-name"><i class="ri-microscope-line"></i>TCSD-R&I</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="/PORTAL/index.html"><i class="ri-home-5-line"></i>Home</a></li>
+            <li><a href="/PORTAL/html/announcement.html"><i class="ri-calendar-event-line"></i>Announcements</a></li>
+            <li><a href="/PORTAL/html/Dev&Props.html"><i class="ri-code-line"></i>Proponents & Developers</a></li>
+            <li><a href="/PORTAL/html/about.html"><i class="ri-information-line"></i>About Us</a></li>
+            <li><a href="/PORTAL/html/admin.html"><i class="ri-shield-line"></i>Admin</a></li>
+            <li><a href="/PORTAL/html/login-signup.html"><i class="ri-user-add-line"></i>Signup</a></li>
+        </ul>
+
+        <div class="sidebar-search">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="ri-search-line"></i></button>
+            </div>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-profile">
+            <!-- Logged In View -->
+            <div class="profile-container" id="profileContainer" onclick="toggleProfileDropdown()">
+                <div class="profile-avatar">I</div>
+                <div class="profile-info">
+                    <div class="profile-name">Ismael</div>
+                </div>
+                <i class="ri-arrow-down-s-line profile-toggle"></i>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="/PORTAL/html/profile.html" class="dropdown-item">
+                    <i class="ri-user-line"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="/PORTAL/html/settings.html" class="dropdown-item">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-question-line"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-logout-box-line"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <!-- Login Button (initially hidden) -->
+            <button class="login-btn" id="loginBtn" style="display: none;" onclick="login()">
+                <i class="ri-login-box-line"></i>
+                <span>Login</span>
+            </button>
+        </div>
+    </nav>
+    <!-- End of Navbar Section -->
+
+    <!-- Banner/Header -->
+    <header class="banner">
+        <div class="banner-content">
+            <img src="/PORTAL/assets/TCSD.svg" class="logo">
+            <div class="text">
+                <h1>Tarlac City Schools Division</h1>
+                <h2>RESEARCH AND INNOVATION</h2>
+            </div>
+        </div>
+    </header>
+    <!-- End of Banner/Header Section -->
+
+    <!-- Proponents Section -->
+    <section class="proponents-section">
+        <div class="container">
+            <h1>Proponents</h1>
+            <p class="subtitle">
+                The proponents are the driving force behind the creation of the TCSD-R&I Portal platform.
+                They conceptualized, initiated, and guided the overall direction of this project to
+                ensure its success and relevance to the academic community.
+            </p>
+
+            <div class="proponents-grid">
+                <div class="proponent-card">
+                    <img src="" alt="Proponent Photo">
+                    <h3><!--Engr. Edmond N. Baking--></h3>
+                    <p class="role">Lead Proponent</p>
+                    <p class="desc">
+                        Headed the proposal, documentation, and presentation of the system, ensuring it aligns with
+                        the school’s objectives and technical requirements.
+                    </p>
+                </div>
+
+                <div class="proponent-card">
+                  <img src="" alt="Proponent Photo">
+                  <h3><!----></h3>
+                  <p class="role">Co-Proponent</p>
+                  <p class="desc">
+                    Collaborated in planning and system design, providing essential insights on usability
+                    and integration within the school community.
+                  </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of Proponents Section -->
+
+    <!-- Developers Section -->
+    <section class="developer-section">
+        <div class="container">
+            <h1>Developers</h1>
+            <p class="subtitle">
+                Meet the creative minds behind the TCSD-R&I Portal platform. Two dedicated students worked together
+                to design, develop, and deliver an efficient way to manage and share school activities.
+            </p>
+
+            <div class="developers-grid">
+                <div class="dev-card">
+                  <img src="/PORTAL/assets/frontend.svg" alt="Developer Photo">
+                  <h3><!--Ismael III M. Fortuna--></h3>
+                  <p class="role">Frontend Developer</p>
+                  <p class="desc">
+                    Designed and developed the website interface, focusing on user experience, accessibility, and responsive layouts.
+                  </p>
+                </div>
+            
+                <div class="dev-card">
+                  <img src="/PORTAL/assets/backend.svg" alt="Developer Photo">
+                  <h3><!--Jashly Christian D. Lusong--></h3>
+                  <p class="role">Backend Developer</p>
+                  <p class="desc">
+                    Responsible for database integration and system logic, ensuring smooth functionality and reliable performance.
+                  </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of Developers Section -->
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <div class="footer-logo">
+                    <h3>TCSD-R&I</h3>
+                </div>
+                <p>Stay connected with your school community. Manage events, schedules, and activities all in one place.</p>
+            </div>
+            
+            <div class="footer-section links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">DepEd Central Office</a></li>
+                    <li><a href="#">DepEd Regional Office III</a></li>
+                    <li><a href="#">Enhanced Basic Education Information System (EBEIS)</a></li>
+                    <li><a href="#">Learner Information System (LIS)</a></li>
+                    <li><a href="#">Program Management Information System (PMIS)</a></li>
+                    <li><a href="#">DepEd Partnership Database System (DPDS)</a></li>
+                    <li><a href="#">LRMDS</a></li>
+                    <li><a href="#">WASH in Schools System (WINS)</a></li>
+                    <li><a href="#">Professional Development Information System</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h4>Division Office</h4>
+                <p>Email Address: tarlac.city@deped.gov.ph</p>
+                <p>Landline: (045) 982-4514 and (045) 934 - 2511</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p> 2025 Tarlac City Schools Division - Research and Innovation. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- End of Footer Section -->
+
+    <script src="/PORTAL/js/mergedScript.js"></script>
+    
+</body>
+</html>

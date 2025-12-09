@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/PORTAL/assets/TCSD LOGO.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/PORTAL/styles/style.css">
+    <title>TCSD-R&I - About Page</title>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="ri-menu-line"></i>
+    </button>
+
+    <!-- Sidebar Menu Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <span class="portal-name"><i class="ri-microscope-line"></i>TCSD-R&I</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="/PORTAL/index.html"><i class="ri-home-5-line"></i>Home</a></li>
+            <li><a href="/PORTAL/html/announcement.html"><i class="ri-calendar-event-line"></i>Announcements</a></li>
+            <li><a href="/PORTAL/html/Dev&Props.html"><i class="ri-code-line"></i>Proponents & Developers</a></li>
+            <li><a href="/PORTAL/html/about.html"><i class="ri-information-line"></i>About Us</a></li>
+            <li><a href="/PORTAL/html/admin.html"><i class="ri-shield-line"></i>Admin</a></li>
+            <li><a href="/PORTAL/html/login-signup.html"><i class="ri-user-add-line"></i>Signup</a></li>
+        </ul>
+
+        <div class="sidebar-search">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="ri-search-line"></i></button>
+            </div>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-profile">
+            <!-- Logged In View -->
+            <div class="profile-container" id="profileContainer" onclick="toggleProfileDropdown()">
+                <div class="profile-avatar">I</div>
+                <div class="profile-info">
+                    <div class="profile-name">Ismael</div>
+                </div>
+                <i class="ri-arrow-down-s-line profile-toggle"></i>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="/PORTAL/html/profile.html" class="dropdown-item">
+                    <i class="ri-user-line"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="/PORTAL/html/settings.html" class="dropdown-item">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-question-line"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-logout-box-line"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <!-- Login Button (initially hidden) -->
+            <button class="login-btn" id="loginBtn" style="display: none;" onclick="login()">
+                <i class="ri-login-box-line"></i>
+                <span>Login</span>
+            </button>
+        </div>
+        <!-- End of User Profile Section -->
+    </nav>
+    <!-- End of Navbar Section -->
+    
+    <!-- Banner/Header -->
+    <header class="banner">
+        <div class="banner-content">
+            <img src="/PORTAL/assets/TCSD.svg" class="logo">
+            <div class="text">
+                <h1>Tarlac City Schools Division</h1>
+                <h2>RESEARCH AND INNOVATION</h2>
+            </div>
+        </div>
+    </header>
+    <!-- End of Banner/Header Section -->
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <h1>About TCSD-R&I</h1>
+            <p class="about-subtitle">
+                The Tarlac City Schools Division Research and Innovation (TCSD-R&I) fosters a culture of creativity,
+                collaboration, and continuous improvement to enhance educational excellence and community impact.
+            </p>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="icon"><i class="ri-focus-2-line"></i></div>
+                    <h2>Vision</h2>
+                    <p>
+                        We dream of Filipinos who passionately love their country and whose values and competencies enable them
+                        to realize their full potential and contribute meaningfully to building the nation. As a learner-centered
+                        public institution, the Department of Education continuously improves itself to better serve its stakeholders.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="icon"><i class="ri-team-line"></i></div>
+                    <h2>Mission</h2>
+                    <p>
+                        To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete
+                        basic education where students learn in a child-friendly, gender-sensitive, safe, and motivating
+                        environment. Teachers facilitate learning and constantly nurture every learner. Administrators and staff,
+                        as stewards of the institution, ensure an enabling and supportive environment for effective learning.
+                        Family, community, and other stakeholders are actively engaged and share responsibility for developing
+                        life-long learners.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2>Get In Touch</h2>
+                <p>
+                    Have questions or feedback? We'd love to hear from you. Reach out to us using the contact form
+                    or through any of the methods below.
+                </p>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="icon"><i class="ri-mail-line"></i></div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>tarlac.city@deped.gov.ph</p>
+                            </div>
+                        </div>
+                  
+                        <div class="info-item">
+                            <div class="icon"><i class="ri-phone-line"></i></div>
+                            <div>
+                                <h4>Landline</h4>
+                                <p>(045) 982-4514 and (045) 934 - 2511</p>
+                            </div>
+                        </div>
+                  
+                        <div class="info-item">
+                            <div class="icon"><i class="ri-map-pin-line"></i></div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>Binauganan, Tarlac City 2300</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <p>
+                            Fill out the form below and we'll get back to you as soon as possible.
+                        </p>
+                      
+                        <form>
+                            <label>Name</label>
+                            <input type="text" placeholder="Your full name" required />
+                            
+                            <label>Email</label>
+                            <input type="email" placeholder="your.email@example.com" required />
+                            
+                            <label>Subject</label>
+                            <input type="text" placeholder="What is this regarding?" required />
+                            
+                            <label>Message</label>
+                            <textarea placeholder="Your message..." rows="4"></textarea>
+                            
+                            <button type="submit" class="btn-primary"><i class="ri-send-plane-fill"></i> Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- End of Contact Section-->
+        </div>
+    </section>
+    <!-- End of About Section -->
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <div class="footer-logo">
+                    <h3>TCSD-R&I</h3>
+                </div>
+                <p>Stay connected with your school community. Manage events, schedules, and activities all in one place.</p>
+            </div>
+            
+            <div class="footer-section links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">DepEd Central Office</a></li>
+                    <li><a href="#">DepEd Regional Office III</a></li>
+                    <li><a href="#">Enhanced Basic Education Information System (EBEIS)</a></li>
+                    <li><a href="#">Learner Information System (LIS)</a></li>
+                    <li><a href="#">Program Management Information System (PMIS)</a></li>
+                    <li><a href="#">DepEd Partnership Database System (DPDS)</a></li>
+                    <li><a href="#">LRMDS</a></li>
+                    <li><a href="#">WASH in Schools System (WINS)</a></li>
+                    <li><a href="#">Professional Development Information System</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h4>Division Office</h4>
+                <p>Email Address: tarlac.city@deped.gov.ph</p>
+                <p>Landline: (045) 982-4514 and (045) 934 - 2511</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p> 2025 Tarlac City Schools Division - Research and Innovation. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- End of Footer Section -->
+     
+    <script src="/PORTAL/js/mergedScript.js"></script>
+    
+</body>
+</html>

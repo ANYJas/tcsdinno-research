@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/PORTAL/assets/TCSD LOGO.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/PORTAL/styles/style.css">
+    <title>TCSD-R&I - My Profile Page</title>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="ri-menu-line"></i>
+    </button>
+
+    <!-- Sidebar Menu Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <span class="portal-name"><i class="ri-microscope-line"></i>TCSD-R&I</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="/PORTAL/index.html"><i class="ri-home-5-line"></i>Home</a></li>
+            <li><a href="/PORTAL/html/announcement.html"><i class="ri-calendar-event-line"></i>Announcements</a></li>
+            <li><a href="/PORTAL/html/Dev&Props.html"><i class="ri-code-line"></i>Proponents & Developers</a></li>
+            <li><a href="/PORTAL/html/about.html"><i class="ri-information-line"></i>About Us</a></li>
+            <li><a href="/PORTAL/html/admin.html"><i class="ri-shield-line"></i>Admin</a></li>
+            <li><a href="/PORTAL/html/login-signup.html"><i class="ri-user-add-line"></i>Signup</a></li>
+        </ul>
+
+        <div class="sidebar-search">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="ri-search-line"></i></button>
+            </div>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-profile">
+            <!-- Logged In View -->
+            <div class="profile-container" id="profileContainer" onclick="toggleProfileDropdown()">
+                <div class="profile-avatar">I</div>
+                <div class="profile-info">
+                    <div class="profile-name">Ismael</div>
+                </div>
+                <i class="ri-arrow-down-s-line profile-toggle"></i>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="/PORTAL/html/profile.html" class="dropdown-item">
+                    <i class="ri-user-line"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="/PORTAL/html/settings.html" class="dropdown-item">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-question-line"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item" onclick="logout(event)">
+                    <i class="ri-logout-box-line"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <!-- Login Button (initially hidden) -->
+            <button class="login-btn" id="loginBtn" style="display: none;" onclick="login()">
+                <i class="ri-login-box-line"></i>
+                <span>Login</span>
+            </button>
+        </div>
+    </nav>
+    <!-- End of Navbar Section -->
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div class="header-content">
+                <div class="header-icon">
+                    <i class="ri-user-line"></i>
+                </div>
+                <div>
+                    <h1>My Profile</h1>
+                    <p>Manage your personal information and preferences</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+            <!-- Profile Picture Section -->
+            <div class="profile-card">
+                <div class="card-header-section">
+                    <h2>Profile Picture</h2>
+                </div>
+                <div class="profile-picture-section">
+                    <div class="profile-picture-display">
+                        <div class="large-avatar">I</div>
+                        <div class="profile-picture-info">
+                            <h3>Ismale</h3>
+                            <p class="profile-email"><!--ismale@tcsd.edu.ph--></p>
+                            <p class="profile-role">Student Researcher</p>
+                        </div>
+                    </div>
+                    <div class="profile-picture-actions">
+                        <button class="btn-secondary">
+                            <i class="ri-upload-2-line"></i>
+                            Change Photo
+                        </button>
+                        <button class="btn-text-danger">
+                            <i class="ri-delete-bin-line"></i>
+                            Remove Photo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="profile-card">
+                <div class="card-header-section">
+                    <h2>Personal Information</h2>
+                    <button class="btn-primary" onclick="editProfile()">
+                        <i class="ri-edit-line"></i>
+                        Edit Profile
+                    </button>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <p><!--Ismale--></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Email Address</label>
+                        <p><!--ismale@tcsd.edu.ph--></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <p><!--+63 912 345 6789--></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Position/Role</label>
+                        <p>Student Researcher</p>
+                    </div>
+                    <div class="info-item">
+                        <label>School</label>
+                        <p>Tarlac City Schools Division</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Department</label>
+                        <p>Research and Innovation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Information -->
+            <div class="profile-card">
+                <div class="card-header-section">
+                    <h2>Account Information</h2>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Account Status</label>
+                        <p><span class="status-badge active">Active</span></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Member Since</label>
+                        <p>January 15, 2024</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Last Login</label>
+                        <p>October 27, 2025 at 2:30 PM</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Account Type</label>
+                        <p>Standard User</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Summary -->
+            <div class="profile-card">
+                <div class="card-header-section">
+                    <h2>Activity Summary</h2>
+                </div>
+                <div class="activity-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper" style="background-color: #dbeafe;">
+                            <i class="ri-flask-line" style="color: #2563eb;"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>5</h3>
+                            <p>Research Projects</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper" style="background-color: #dcfce7;">
+                            <i class="ri-calendar-check-line" style="color: #16a34a;"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>12</h3>
+                            <p>Events Attended</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper" style="background-color: #fef3c7;">
+                            <i class="ri-file-text-line" style="color: #f59e0b;"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>8</h3>
+                            <p>Submissions</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper" style="background-color: #f3e8ff;">
+                            <i class="ri-award-line" style="color: #9333ea;"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>3</h3>
+                            <p>Awards</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+    <!-- End of Main Content -->
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <div class="footer-logo">
+                    <h3>TCSD-R&I</h3>
+                </div>
+                <p>Stay connected with your school community. Manage events, schedules, and activities all in one place.</p>
+            </div>
+            
+            <div class="footer-section links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">DepEd Central Office</a></li>
+                    <li><a href="#">DepEd Regional Office III</a></li>
+                    <li><a href="#">Enhanced Basic Education Information System (EBEIS)</a></li>
+                    <li><a href="#">Learner Information System (LIS)</a></li>
+                    <li><a href="#">Program Management Information System (PMIS)</a></li>
+                    <li><a href="#">DepEd Partnership Database System (DPDS)</a></li>
+                    <li><a href="#">LRMDS</a></li>
+                    <li><a href="#">WASH in Schools System (WINS)</a></li>
+                    <li><a href="#">Professional Development Information System</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h4>Division Office</h4>
+                <p>Email Address: tarlac.city@deped.gov.ph</p>
+                <p>Landline: (045) 982-4514 and (045) 934 - 2511</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p> 2025 Tarlac City Schools Division - Research and Innovation. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- End of Footer Section -->
+
+    <script src="/PORTAL/js/mergedScript.js"></script>
+    
+</body>
+</html>

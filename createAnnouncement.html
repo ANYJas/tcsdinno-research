@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/PORTAL/assets/TCSD LOGO.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="/PORTAL/styles/createAnnouncementStyle.css">
+    <title>TCSD-R&I - Create Announcement Page</title>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="ri-menu-line"></i>
+    </button>
+
+    <!-- Sidebar Menu Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <span class="portal-name"><i class="ri-microscope-line"></i>TCSD-R&I</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="/PORTAL/index.html"><i class="ri-home-5-line"></i>Home</a></li>
+            <li><a href="/PORTAL/html/announcement.html"><i class="ri-calendar-event-line"></i>Announcements</a></li>
+            <li><a href="/PORTAL/html/Dev&Props.html"><i class="ri-code-line"></i>Proponents & Developers</a></li>
+            <li><a href="/PORTAL/html/about.html"><i class="ri-information-line"></i>About Us</a></li>
+            <li><a href="/PORTAL/html/admin.html"><i class="ri-shield-line"></i>Admin</a></li>
+            <li><a href="/PORTAL/html/login-signup.html"><i class="ri-user-add-line"></i>Signup</a></li>
+        </ul>
+
+        <div class="sidebar-search">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button><i class="ri-search-line"></i></button>
+            </div>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="sidebar-profile">
+            <!-- Logged In View -->
+            <div class="profile-container" id="profileContainer" onclick="toggleProfileDropdown()">
+                <div class="profile-avatar">I</div>
+                <div class="profile-info">
+                    <div class="profile-name">Ismael</div>
+                </div>
+                <i class="ri-arrow-down-s-line profile-toggle"></i>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="/PORTAL/html/profile.html" class="dropdown-item">
+                    <i class="ri-user-line"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="/PORTAL/html/settings.html" class="dropdown-item">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Settings</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-question-line"></i>
+                    <span>Help & Support</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                    <i class="ri-logout-box-line"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <!-- Login Button (initially hidden) -->
+            <button class="login-btn" id="loginBtn" style="display: none;" onclick="login()">
+                <i class="ri-login-box-line"></i>
+                <span>Login</span>
+            </button>
+        </div>
+    </nav>
+    <!-- End of Navbar Section -->
+
+    <!-- Banner/Header -->
+    <header class="banner">
+        <div class="banner-content">
+            <img src="/PORTAL/assets/TCSD.svg" class="logo">
+            <div class="text">
+                <h1>Tarlac City Schools Division</h1>
+                <h2>RESEARCH AND INNOVATION</h2>
+            </div>
+        </div>
+    </header>
+    <!-- End of Banner/Header Section -->
+
+    <!-- Main Content Section -->
+    <div class="admin-container">
+        <div class="page-header">
+            <h1><i class="ri-add-circle-line"></i>Create New Announcement</h1>
+            <div class="breadcrumb">
+                <a href="/PORTAL/html/admin.html">Admin</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Create New Announcement</span>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <form id="announcementForm">
+                <!-- Basic Information -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Basic Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">
+                                Announcement Title <span class="required"></span>
+                            </label>
+                            <input type="text" class="form-input" id="title" required 
+                                   placeholder="e.g., DIVISION MEMO NO. 390, S. 2025">
+                            <span class="form-help">Enter the official title or memo number</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Category<span class="required"></span>
+                            </label>
+                            <div class="custom-select" id="categorySelect">
+                                <div class="custom-select-trigger">
+                                    <span class="custom-select-placeholder">Select Category</span>
+                                    <i class="ri-arrow-down-s-line custom-select-arrow"></i>
+                                </div>
+                                <div class="custom-select-dropdown">
+                                    <div class="custom-select-search">
+                                        <input type="text" placeholder="Search categories...">
+                                    </div>
+                                    <div class="custom-select-option" data-value="memo">
+                                        <i class="ri-check-line"></i>
+                                        <span>Division Memo</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="advisory">
+                                        <i class="ri-check-line"></i>
+                                        <span>Division Advisory</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="order">
+                                        <i class="ri-check-line"></i>
+                                        <span>Division Order</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="procurement">
+                                        <i class="ri-check-line"></i>
+                                        <span>Procurement</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="training">
+                                        <i class="ri-check-line"></i>
+                                        <span>Training & Development</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="event">
+                                        <i class="ri-check-line"></i>
+                                        <span>Event</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="general">
+                                        <i class="ri-check-line"></i>
+                                        <span>General Announcement</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="category" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Status<span class="required"></span>
+                            </label>
+                            <div class="custom-select" id="statusSelect">
+                                <div class="custom-select-trigger">
+                                    <span>Draft</span>
+                                    <i class="ri-arrow-down-s-line custom-select-arrow"></i>
+                                </div>
+                                <div class="custom-select-dropdown">
+                                    <div class="custom-select-option selected" data-value="draft">
+                                        <i class="ri-check-line"></i>
+                                        <span>Draft</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="published">
+                                        <i class="ri-check-line"></i>
+                                        <span>Published</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="archived">
+                                        <i class="ri-check-line"></i>
+                                        <span>Archived</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="status" value="draft" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Priority Level
+                            </label>
+                            <div class="custom-select" id="prioritySelect">
+                                <div class="custom-select-trigger">
+                                    <span>Normal</span>
+                                    <i class="ri-arrow-down-s-line custom-select-arrow"></i>
+                                </div>
+                                <div class="custom-select-dropdown">
+                                    <div class="custom-select-option selected" data-value="normal">
+                                        <i class="ri-check-line"></i>
+                                        <span>Normal</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="high">
+                                        <i class="ri-check-line"></i>
+                                        <span>High Priority</span>
+                                    </div>
+                                    <div class="custom-select-option" data-value="urgent">
+                                        <i class="ri-check-line"></i>
+                                        <span>Urgent</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="priority" value="normal">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Publish Date<span class="required"></span>
+                            </label>
+                            <div class="flatpickr-wrapper">
+                                <input type="text" class="form-input" id="publishDate" placeholder="Select date" required>
+                                <i class="ri-calendar-line calendar-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Basic Information End -->
+
+                <!-- Content Section -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Content</h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">
+                                Short Description<span class="required"></span>
+                            </label>
+                            <textarea class="form-textarea" id="shortDescription" required 
+                                placeholder="Brief summary of the announcement (will be shown on cards)"></textarea>
+                            <span class="form-help">Maximum 200 characters recommended</span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">
+                                Full Content<span class="required"></span>
+                            </label>
+                            <textarea class="form-textarea large" id="fullContent" required 
+                            placeholder="Enter the complete announcement details..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <!-- Content Section End -->
+
+                <!-- Target Audience Section -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Target Audience</h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Who should see this announcement?</label>
+                            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="targetAll" value="all" checked>
+                                    <label for="targetAll">All Users</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="targetTeachers" value="teachers">
+                                    <label for="targetTeachers">Teachers</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="targetAdmins" value="admins">
+                                    <label for="targetAdmins">School Administrators</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="targetParents" value="parents">
+                                    <label for="targetParents">Parents</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="targetStudents" value="students">
+                                    <label for="targetStudents">Students</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Tags</label>
+                            <div class="tag-input-container" id="tagContainer">
+                                <input type="text" class="tag-input" id="tagInput" 
+                                placeholder="Type and press Enter to add tags">
+                            </div>
+                            <span class="form-help">Add relevant tags for better searchability</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Target Audience Section End -->
+
+                <!-- Attachments Section -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Attachments</h2>
+                    <div class="form-group full-width">
+                        <label class="file-upload" for="fileInput">
+                            <div class="file-upload-icon">
+                                <i class="ri-upload-cloud-line"></i>
+                            </div>
+                            <div class="file-upload-text">
+                                <strong>Click to upload</strong> or drag and drop<br>
+                                PDF, DOC, DOCX, XLS, XLSX, Images (MAX. 10MB)
+                            </div>
+                            <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
+                        </label>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+                </div>
+                <!-- Attachments Section End -->
+
+                <!-- Contact Information Section -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Contact Information (Optional)</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Contact Person</label>
+                            <input type="text" class="form-input" id="contactPerson" 
+                            placeholder="Name of contact person">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" id="contactEmail" 
+                            placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" id="contactPhone" 
+                            placeholder="(045) 982-4514">
+                        </div>
+                    </div>
+                </div>
+                <!-- Contact Information Section End -->
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="window.history.back()">
+                        <i class="ri-close-line"></i> Cancel
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="saveDraft()">
+                        <i class="ri-save-line"></i> Save as Draft
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="ri-send-plane-fill"></i> Publish Announcement
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Main Content Section End -->
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <div class="footer-logo">
+                    <h3>TCSD-R&I</h3>
+                </div>
+                <p>Stay connected with your school community. Manage events, schedules, and activities all in one place.</p>
+            </div>
+            
+            <div class="footer-section links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">DepEd Central Office</a></li>
+                    <li><a href="#">DepEd Regional Office III</a></li>
+                    <li><a href="#">Enhanced Basic Education Information System (EBEIS)</a></li>
+                    <li><a href="#">Learner Information System (LIS)</a></li>
+                    <li><a href="#">Program Management Information System (PMIS)</a></li>
+                    <li><a href="#">DepEd Partnership Database System (DPDS)</a></li>
+                    <li><a href="#">LRMDS</a></li>
+                    <li><a href="#">WASH in Schools System (WINS)</a></li>
+                    <li><a href="#">Professional Development Information System</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h4>Division Office</h4>
+                <p>Email Address: tarlac.city@deped.gov.ph</p>
+                <p>Landline: (045) 982-4514 and (045) 934 - 2511</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p> 2025 Tarlac City Schools Division - Research and Innovation. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- End of Footer Section -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="/PORTAL/js/mergedScript.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            const profileContainer = document.getElementById('profileContainer');
+            dropdown.classList.toggle('active');
+            profileContainer.classList.toggle('active');
+        }
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (!sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+                sidebar.classList.remove('active');
+                document.querySelector('.sidebar-overlay').classList.remove('active');
+            }
+        });
+
+        // Close profile dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileContainer = document.getElementById('profileContainer');
+            const profileDropdown = document.getElementById('profileDropdown');
+            
+            if (!profileContainer.contains(event.target)) {
+                profileDropdown.classList.remove('active');
+                profileContainer.classList.remove('active');
+            }
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle')?.addEventListener('click', toggleSidebar);
+        document.querySelector('.sidebar-overlay')?.addEventListener('click', toggleSidebar);
+    </script>
+    
+</body>
+</html>
